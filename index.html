@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rithish | IT Student &amp; Aspiring Web Developer</title>
+  <meta name="description" content="Portfolio of Rithish, a first-year Information Technology student at KPR Institute of Engineering and Technology.">
+  <script>
+    /* Apply the saved theme before the page paints (prevents a flash) */
+    try { var t = localStorage.getItem('rithish-theme');
+      if (['dark','light','ocean','purple','emerald','sunset'].indexOf(t) > -1) document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Animated background (grid + glow shapes + floating code particles) -->
+  <div class="bg-fx" aria-hidden="true">
+    <div class="bg-grid"></div>
+    <span class="blob b1"></span>
+    <span class="blob b2"></span>
+    <canvas id="bgCanvas"></canvas>
+  </div>
+
+  <!-- NAVBAR -->
+  <header class="navbar" id="navbar">
+    <a href="#home" class="logo">Rithish<span>.</span></a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+    <nav class="nav-links" id="navLinks">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#tools">Tools</a>
+      <a href="#projects">Projects</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <!-- THEME SWITCHER -->
+    <div class="theme-wrap" id="themeWrap">
+      <button class="theme-btn" id="themeBtn" aria-haspopup="true" aria-expanded="false" aria-controls="themePanel" aria-label="Change theme">
+        <i class="fa-solid fa-palette"></i><span class="theme-label" id="themeLabel">Dark</span><i class="fa-solid fa-chevron-down chev"></i>
+      </button>
+      <div class="theme-panel" id="themePanel" role="menu" aria-label="Choose a theme">
+        <p class="theme-title">Choose a theme</p>
+      <button class="theme-opt" role="menuitemradio" aria-checked="false" data-pick="dark"><i class="fa-solid fa-moon"></i><span>Dark</span><span class="swatch" data-sw="dark"></span><i class="fa-solid fa-check tick"></i></button>
+      <button class="theme-opt" role="menuitemradio" aria-checked="false" data-pick="light"><i class="fa-solid fa-sun"></i><span>Light</span><span class="swatch" data-sw="light"></span><i class="fa-solid fa-check tick"></i></button>
+      <button class="theme-opt" role="menuitemradio" aria-checked="false" data-pick="ocean"><i class="fa-solid fa-water"></i><span>Ocean Blue</span><span class="swatch" data-sw="ocean"></span><i class="fa-solid fa-check tick"></i></button>
+      <button class="theme-opt" role="menuitemradio" aria-checked="false" data-pick="purple"><i class="fa-solid fa-gem"></i><span>Purple</span><span class="swatch" data-sw="purple"></span><i class="fa-solid fa-check tick"></i></button>
+      <button class="theme-opt" role="menuitemradio" aria-checked="false" data-pick="emerald"><i class="fa-solid fa-leaf"></i><span>Emerald</span><span class="swatch" data-sw="emerald"></span><i class="fa-solid fa-check tick"></i></button>
+      <button class="theme-opt" role="menuitemradio" aria-checked="false" data-pick="sunset"><i class="fa-solid fa-cloud-sun"></i><span>Sunset</span><span class="swatch" data-sw="sunset"></span><i class="fa-solid fa-check tick"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. HERO -->
+    <section class="hero" id="home">
+      <div class="hero-text">
+        <p class="hero-hello">Hi, I'm Rithish</p>
+        <h1>Information Technology Student &amp; Aspiring Web Developer</h1>
+        <p class="hero-desc">I'm a first-year IT student interested in programming, web development, and emerging technologies. I'm learning by building, one small project at a time.</p>
+        <div class="btn-row">
+          <a href="#projects" class="btn btn-primary">View Projects</a>
+          <a href="#contact" class="btn btn-outline">Contact Me</a>
+        </div>
+        <div class="btn-row">
+          <a href="https://github.com/Rithish-tech-commits" target="_blank" rel="noopener" class="btn btn-ghost"><i class="fa-brands fa-github"></i> GitHub</a>
+          <a href="https://www.linkedin.com/in/rithish-g-bb8a89439" target="_blank" rel="noopener" class="btn btn-ghost"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
+        </div>
+      </div>
+
+      <!-- Code window: the one memorable element on the page -->
+      <div class="code-window" aria-hidden="true">
+        <div class="code-bar"><span></span><span></span><span></span><em>savings_goal.c</em></div>
+<pre><code><span class="c-k">#include</span> <span class="c-s">&lt;stdio.h&gt;</span>
+
+<span class="c-k">int</span> <span class="c-f">main</span>() {
+    <span class="c-k">float</span> goal, saved;
+    <span class="c-f">printf</span>(<span class="c-s">"Goal amount: "</span>);
+    <span class="c-f">scanf</span>(<span class="c-s">"%f"</span>, &amp;goal);
+    <span class="c-f">printf</span>(<span class="c-s">"Saved so far: "</span>);
+    <span class="c-f">scanf</span>(<span class="c-s">"%f"</span>, &amp;saved);
+    <span class="c-f">printf</span>(<span class="c-s">"Remaining: %.2f\n"</span>,
+           goal - saved);
+    <span class="c-k">return</span> 0;
+}</code></pre>
+      </div>
+    </section>
+
+    <!-- 2. ABOUT -->
+    <section class="section" id="about">
+      <h2 class="section-title">About Me</h2>
+      <div class="about-grid reveal">
+        <!-- To add your photo: replace the div below with
+             <img src="images/profile.jpg" alt="Rithish" class="avatar"> -->
+        <div class="avatar">R</div>
+        <div>
+          <p>I'm a first-year Information Technology student at KPR Institute of Engineering and Technology. I enjoy learning programming, web development, problem solving, and new technologies, and I'm especially curious about artificial intelligence.</p>
+          <p>Right now I'm building my skills through college assignments, personal projects, and continuous learning. I'm still early in my journey, and I'm focused on getting the fundamentals right.</p>
+          <ul class="chips">
+            <li>Programming</li><li>Web Development</li><li>Problem Solving</li><li>Learning New Technologies</li><li>Artificial Intelligence</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SKILLS -->
+    <section class="section" id="skills">
+      <h2 class="section-title">Skills</h2>
+      <p class="section-sub">Levels show where I am today as a first-year student.</p>
+      <div class="grid skills-grid">
+        <!-- To add a skill: copy one card, change icon, name, level text and data-level (0-100) -->
+        <article class="card skill reveal">
+          <div class="skill-head"><i class="fa-solid fa-c icon"></i><h3>C Programming</h3><span>Intermediate-basic</span></div>
+          <div class="bar"><div class="fill" data-level="65"></div></div>
+        </article>
+        <article class="card skill reveal">
+          <div class="skill-head"><i class="fa-brands fa-html5 icon"></i><h3>HTML</h3><span>Comfortable</span></div>
+          <div class="bar"><div class="fill" data-level="75"></div></div>
+        </article>
+        <article class="card skill reveal">
+          <div class="skill-head"><i class="fa-brands fa-css3-alt icon"></i><h3>CSS</h3><span>Developing</span></div>
+          <div class="bar"><div class="fill" data-level="65"></div></div>
+        </article>
+        <article class="card skill reveal">
+          <div class="skill-head"><i class="fa-brands fa-js icon"></i><h3>JavaScript</h3><span>Beginner</span></div>
+          <div class="bar"><div class="fill" data-level="45"></div></div>
+        </article>
+        <article class="card skill reveal">
+          <div class="skill-head"><i class="fa-solid fa-globe icon"></i><h3>Basic Web Development</h3><span>Developing</span></div>
+          <div class="bar"><div class="fill" data-level="60"></div></div>
+        </article>
+        <article class="card skill reveal">
+          <div class="skill-head"><i class="fa-solid fa-puzzle-piece icon"></i><h3>Problem Solving</h3><span>Developing</span></div>
+          <div class="bar"><div class="fill" data-level="60"></div></div>
+        </article>
+        <article class="card skill reveal">
+          <div class="skill-head"><i class="fa-solid fa-code icon"></i><h3>Programming Fundamentals</h3><span>Developing</span></div>
+          <div class="bar"><div class="fill" data-level="65"></div></div>
+        </article>
+        <article class="card skill reveal">
+          <div class="skill-head"><i class="fa-solid fa-mobile-screen icon"></i><h3>Responsive Web Design</h3><span>Developing</span></div>
+          <div class="bar"><div class="fill" data-level="60"></div></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. TOOLS -->
+    <section class="section" id="tools">
+      <h2 class="section-title">Tools &amp; Technologies</h2>
+      <div class="grid tools-grid">
+        <div class="card tool reveal"><i class="fa-solid fa-laptop-code"></i><span>Visual Studio Code</span></div>
+        <div class="card tool reveal"><i class="fa-brands fa-git-alt"></i><span>Git</span></div>
+        <div class="card tool reveal"><i class="fa-brands fa-github"></i><span>GitHub</span></div>
+        <div class="card tool reveal"><i class="fa-solid fa-palette"></i><span>Canva</span></div>
+        <div class="card tool reveal"><i class="fa-brands fa-figma"></i><span>Figma</span></div>
+        <div class="card tool reveal"><i class="fa-brands fa-microsoft"></i><span>Microsoft Office</span></div>
+      </div>
+
+      <!-- 5. AI TOOLS -->
+      <div class="ai-block" id="ai-tools">
+        <h2 class="section-title">AI Tools I Use</h2>
+        <p class="section-sub">I use these to learn faster, understand concepts, and get unstuck, while still writing and understanding my own code.</p>
+        <div class="grid ai-grid">
+          <div class="card ai reveal"><i class="fa-solid fa-comments"></i><h3>ChatGPT</h3><p>Explaining concepts and debugging ideas.</p></div>
+          <div class="card ai reveal"><i class="fa-solid fa-wand-magic-sparkles"></i><h3>Google Gemini</h3><p>Research and quick answers.</p></div>
+          <div class="card ai reveal"><i class="fa-solid fa-robot"></i><h3>GitHub Copilot</h3><p>Code suggestions inside the editor.</p></div>
+          <div class="card ai reveal"><i class="fa-solid fa-pen-ruler"></i><h3>Canva AI</h3><p>Design ideas and visuals.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. PROJECTS -->
+    <section class="section" id="projects">
+      <h2 class="section-title">Projects</h2>
+      <div class="grid projects-grid">
+        <!-- To add a project: copy a card, change title, text, tags and link -->
+        <article class="card project reveal">
+          <div class="project-top"><i class="fa-solid fa-piggy-bank"></i><span class="badge badge-live">Current project</span></div>
+          <h3>Savings Goal Tracker</h3>
+          <p>A simple C programming project that helps users track a savings goal. The user enters a target amount and current savings, and the program calculates the remaining amount needed to reach the goal.</p>
+          <ul class="chips small"><li>C Programming</li></ul>
+        </article>
+        <article class="card project soon reveal">
+          <div class="project-top"><i class="fa-solid fa-code"></i><span class="badge">Coming Soon</span></div>
+          <h3>Programming Project</h3>
+          <p>A future C or problem-solving project.</p>
+        </article>
+        <article class="card project soon reveal">
+          <div class="project-top"><i class="fa-solid fa-window-maximize"></i><span class="badge">Coming Soon</span></div>
+          <h3>Web Development Project</h3>
+          <p>A responsive website built with HTML, CSS and JavaScript.</p>
+        </article>
+        <article class="card project soon reveal">
+          <div class="project-top"><i class="fa-solid fa-lightbulb"></i><span class="badge">Coming Soon</span></div>
+          <h3>Beginner AI Project</h3>
+          <p>A small project exploring artificial intelligence.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 7. EDUCATION -->
+    <section class="section" id="education">
+      <h2 class="section-title">Education</h2>
+      <div class="card edu reveal">
+        <i class="fa-solid fa-graduation-cap"></i>
+        <div>
+          <h3>KPR Institute of Engineering and Technology</h3>
+          <p>Information Technology</p>
+          <p class="muted">2026 – 2030 · Currently pursuing my first year.</p>
+        </div>
+      </div>
+      <!-- Certificates: copy the .edu card above, change the icon (fa-certificate) and text -->
+    </section>
+
+    <!-- 8. CONTACT -->
+    <section class="section" id="contact">
+      <h2 class="section-title">Contact</h2>
+      <p class="section-sub">Want to talk about programming, web development, or learning together? Get in touch.</p>
+      <div class="grid contact-grid">
+        <a class="card contact reveal" href="mailto:Rithish164@gmail.com"><i class="fa-solid fa-envelope"></i><div><h3>Email</h3><p>Rithish164@gmail.com</p></div></a>
+        <a class="card contact reveal" href="tel:+919344099216"><i class="fa-solid fa-phone"></i><div><h3>Phone</h3><p>9344099216</p></div></a>
+      </div>
+      <div class="btn-row center">
+        <a href="https://github.com/Rithish-tech-commits" target="_blank" rel="noopener" class="btn btn-primary"><i class="fa-brands fa-github"></i> GitHub</a>
+        <a href="https://www.linkedin.com/in/rithish-g-bb8a89439" target="_blank" rel="noopener" class="btn btn-outline"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- 9. FOOTER -->
+  <footer class="footer">
+    <p>© <span id="year">2026</span> Rithish · Information Technology, KPR Institute of Engineering and Technology</p>
+    <div class="footer-links">
+      <a href="https://github.com/Rithish-tech-commits" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+      <a href="https://www.linkedin.com/in/rithish-g-bb8a89439" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+      <a href="mailto:Rithish164@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
